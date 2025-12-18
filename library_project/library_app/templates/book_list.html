@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h3>Book List</h3>
+
+<table>
+    <tr>
+        <th>Book No</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Department</th>
+        <th>Available</th>
+        <th>Action</th>
+    </tr>
+
+    {% for book in books %}
+    <tr>
+        <td>{{ book.book_number }}</td>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.department }}</td>
+        <td>{{ book.available_copies }}</td>
+        <td>
+            <a href="{% url 'delete_book' book.id %}"
+               onclick="return confirm('Delete this book?')">
+               Delete
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
